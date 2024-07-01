@@ -1,4 +1,4 @@
- Traffic Sign Recognition - TSR
+# Traffic Sign Recognition - TSR
 
 TSR je projekt za detekcijo, prepoznavo in beleženje prometnih znakov z mobilno napravo z pomočjo umetne inteligence na serverju. 
 
