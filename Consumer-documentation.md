@@ -162,4 +162,28 @@ packet["Result"] = ','.join(packet["Result"])
 pred = json.dumps(packet)
 handle.produce(decoded_payload.get("IP"), pred.encode('utf-8'))
 ```
-```
+
+# Vzpostavitev okolja
+
+Vzpostavitev okolja za uporabo consumerja vključuje namestitev potrebnih odvisnosti, konfiguracijo Kafka strežnika in pripravo Python okolja za izvajanje kode. V tej dokumentaciji bomo za vzpostavitev strežnika uporabili Docker.
+
+## Vzpostavitev Kafka strežnika
+Za vzpostavitev Kafka strežnika uporabite Docker in Docker Compose.
+V [docker-compose.yaml](todo) datoteki priredite ip naslove po lastni meri.
+
+### Namestitev Dockerja
+
+- Prenesite in namestite Docker iz Docker spletne strani. Prepričajte se, da imate nameščeno WSL 2 različico, če uporabljate Windows.
+
+### Zaženite Docker Compose
+- Odprite CMD ali terminal v direktoriju, kjer se nahaja [docker-compose.yaml](todo), in zaženite ukaz ```docker compose up```
+- S tem ukazom boste vzpostavili Kafka strežnik in Zookeeper z Prometheus in Grafana.
+
+## Namestitev potrebnih Python modulov
+Vse potrebne knjižnice lahko namestite z ukazom:
+- ```pip install numpy pillow confluent-kafka ultralytics prometheus-client tensorflow```
+
+## Zagon programa
+- Sedaj, ko imate pripravljen Kafka strežnik in Python okolje, lahko nastavite in zaženete vašo aplikacijo.
+- Prepričajte se, da so naslovi Kafka strežnika, poti do modelov in drugi parametri pravilno nastavljeni v aplikaciji.
+- Po vzpostavitvi Kafka strežnika in pripravi okolja lahko aplikacijo zaženete.
