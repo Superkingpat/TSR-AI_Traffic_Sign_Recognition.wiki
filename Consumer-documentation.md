@@ -180,6 +180,19 @@ V [docker-compose.yaml](todo) datoteki priredite ip naslove po lastni meri.
 - S tem ukazom boste vzpostavili Kafka strežnik in Zookeeper z Prometheus in Grafana.
 
 ## Namestitev potrebnih Python modulov
+
+- [numpy](https://numpy.org)
+- [Pillow](https://python-pillow.org)
+- [io](https://docs.python.org/3/library/io.html)
+- [time](https://docs.python.org/3/library/time.html)
+- [ultralytics](https://pypi.org/project/ultralytics/)
+- [prometheus_client](https://pypi.org/project/prometheus-client/)
+- [tensorflow 2](https://www.tensorflow.org/tutorials/quickstart/beginner)
+- [datetime](https://docs.python.org/3/library/datetime.html)
+- [numba](https://numba.pydata.org)
+- [sys](https://docs.python.org/3/library/sys.html)
+- [confluent kafka](https://docs.confluent.io/platform/current/clients/confluent-kafka-python/html/index.html)
+
 Vse potrebne knjižnice lahko namestite z ukazom:
 - ```pip install numpy pillow confluent-kafka ultralytics prometheus-client tensorflow```
 
