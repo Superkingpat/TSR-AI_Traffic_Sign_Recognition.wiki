@@ -115,29 +115,51 @@ Model napove razred znaka in njegovo zanesljivost.
 
 ```python
 for result in results:
-            for conf, cutout, centre in zip(result.boxes.conf, result.boxes.xyxy, result.boxes.xywh):
-                ALL_SIGN_COUNT.inc(1)
-                x, y, _, _ = centre
-                x1, y1, x2, y2 = cutout
-                x1, y1, x2, y2 = int(x1), int(y1), int(x2), int(y2)
-                sign_image = image_bytes[y1:y2, x1:x2]
-                sign_image = Image.fromarray(sign_image).resize((224, 224), Image.LANCZOS)
-                sign_image = np.array(sign_image)
-                sign_image = sign_image / 255.0
-                sign_image = np.expand_dims(sign_image, axis=0)
+    for conf, cutout, centre in zip(result.boxes.conf, result.boxes.xyxy, result.boxes.xywh):
+        ALL_SIGN_COUNT.inc(1)
+        x, y, _, _ = centre
+        x1, y1, x2, y2 = cutout
+        x1, y1, x2, y2 = int(x1), int(y1), int(x2), int(y2)
+        sign_image = image_bytes[y1:y2, x1:x2]
+        sign_image = Image.fromarray(sign_image).resize((224, 224), Image.LANCZOS)
+        sign_image = np.array(sign_image)
+        sign_image = sign_image / 255.0
+        sign_image = np.expand_dims(sign_image, axis=0)
 
-                prediction_vec = model_tf(sign_image)
-                predicted_class_index = np.argmax(prediction_vec)
-                predicted_confidence = prediction_vec[0][predicted_class_index]
+        prediction_vec = model_tf(sign_image)
+        predicted_class_index = np.argmax(prediction_vec)
+        predicted_confidence = prediction_vec[0][predicted_class_index]
 
-                if predicted_class_index == 24:
-                    continue
+        if predicted_class_index == 24:
+            continue
 
-                if predicted_confidence >= CONFIDENCE_THRESHOLD:
-                    CLASS_COUNT.labels(class_index[predicted_class_index]).inc()
-                    POINTS_ALL.labels(x=int(x), y=int(y)).set(1)
-                    packet["Result"].append(str(predicted_class_index))
-                    print(class_index[predicted_class_index])
-                    sign_positions = np.append(sign_positions, [[x1, y1]], axis = 0)
-                    sign_positions = np.append(sign_positions, [[x2, y2]], axis = 0)
+        if predicted_confidence >= CONFIDENCE_THRESHOLD:
+            CLASS_COUNT.labels(class_index[predicted_class_index]).inc()
+            POINTS_ALL.labels(x=int(x), y=int(y)).set(1)
+            packet["Result"].append(str(predicted_class_index))
+            print(class_index[predicted_class_index])
+            sign_positions = np.append(sign_positions, [[x1, y1]], axis = 0)
+            sign_positions = np.append(sign_positions, [[x2, y2]], axis = 0)
+```
+
+## Posodobitev Heatmape in Pošiljanje Rezultatov
+
+- Če so bile zaznane pozicije znakov, se posodobi heatmapa z algoritmom Graham-Hull.
+- Posodobijo se točke na Prometheusu.
+- Poveča se števec SIGN_COUNT glede na število prepoznanih znakov.
+- Seznam rezultatov se pretvori v niz in se skupaj z ostalimi podatki pošlje nazaj odjemalcu.
+
+```python
+if len(sign_positions) > 0:
+    sign_positions = grahm_algorithm(np.array(sign_positions))
+    print(sign_positions)
+    for x, y in sign_positions:
+        HEATMAP_POINTS.labels(x=x, y=y).set(1)
+
+SIGN_COUNT.inc(len(packet["Result"]))
+
+packet["Result"] = ','.join(packet["Result"])
+pred = json.dumps(packet)
+handle.produce(decoded_payload.get("IP"), pred.encode('utf-8'))
+```
 ```
