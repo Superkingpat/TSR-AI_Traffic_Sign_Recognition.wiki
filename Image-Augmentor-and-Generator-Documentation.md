@@ -90,7 +90,7 @@ Funkcija, ki prepozna zelene črte določene barve na sprejeti sliki. Uporablja 
 Parametri:
 - ```image```: 3d ndarray ki predstavlja sliko.
 
-Vrača:
+Vrne:
 - ```line_coords```: xy pozicije za vsako črto na sliki.
 
 ```python
@@ -180,7 +180,7 @@ Parametri:
 - ```destroy_surroundings```: Če je ```True``` bodo vse točke v okolju odstranjene z seznama.
 - ```destruction_radius```: Radij v pikslih v katerem bodo vse točke zbrisane iz seznama.
 
-Vrača:
+Vrne:
 - ```n_position```: Vrne n naključnih točk.
 
 ```python
